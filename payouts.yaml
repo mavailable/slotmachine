@@ -1,0 +1,17 @@
+# Exemple simple de table des gains. Les patterns sont évalués dans
+# l'ordre indiqué par ``resolution_order``. La première règle
+# correspondante est appliquée.
+
+patterns:
+  five_of_a_kind:   { symbols_any: true, reels: 5, win: 1000 }
+  four_of_a_kind:   { symbols_any: true, reels: 4, win: 400 }
+  three_of_a_kind:  { symbols_any: true, reels: 3, win: 100 }
+  mixed_sevens:     { contains: ["7️⃣","7️⃣","7️⃣"], win: 200 }
+  cherries_pair:    { exact: ["🍒","🍒"], win: 30 }
+
+resolution_order:
+  - five_of_a_kind
+  - four_of_a_kind
+  - three_of_a_kind
+  - mixed_sevens
+  - cherries_pair

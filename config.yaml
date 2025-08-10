@@ -1,0 +1,23 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+credit_api:
+  base_url: "http://192.168.1.30:5000"
+  api_key: "secret"
+  timeouts:
+    connect: 0.5
+    read: 1.5
+  retries: 5
+  mode: "tolerant"          # strict | tolerant
+  offline_quota: 1000        # used only in tolerant mode
+
+game:
+  bet_amount: 50
+  spin_ms: 3500
+  allow_lock_after_first_loss: true
+  max_locked_reels: 3
+  symbols: ["🍒","🔔","7️⃣","🍋","⭐️"]
+
+# Note: the actual hardware mapping is defined in app/hal/io_map.py and
+# should not be modified here.
